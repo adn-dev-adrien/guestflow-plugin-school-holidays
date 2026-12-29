@@ -1,0 +1,22 @@
+# Vacances scolaires
+
+The `school-holidays` plugin of [GuestFlow](https://github.com/adn-dev-adrien/guestFlow). It does not run on its own: GuestFlow lays
+`server/` and `manifest.json` in `server/src/plugins/school-holidays/`, and `client/` in `client/src/plugins/school-holidays/`.
+
+## Work on it
+
+From a checkout of GuestFlow, with this repository cloned beside it:
+
+```
+node scripts/fetch-plugins.mjs --local school-holidays=<this clone>        # try the clone in GuestFlow
+node scripts/publish-plugin.mjs prepare school-holidays --repo <this clone>  # apply versions.d/ to manifest.json
+node scripts/publish-plugin.mjs check school-holidays --repo <this clone>    # test it in the released GuestFlow and in this one
+node scripts/publish-plugin.mjs publish school-holidays --repo <this clone> --key <file>
+```
+
+Edit this clone, not the laid copy. A change comes with a note `versions.d/school-holidays--<added|changed|fixed|removed>--<slug>.md`: French
+bullets, shown to the operator when they update. The version is set by `prepare`, never by hand.
+
+Specification: `specs/plugins/plugin-repositories.md` in GuestFlow. The history before the first commit is there too.
+
+Licence: source available, all rights reserved ([LICENSE](LICENSE)).
